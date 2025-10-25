@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NotionPro - Advanced Notes App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="light-mode">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <h1>NotionPro</h1>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search notes...">
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-item active" data-filter="all">
+                    <i class="fas fa-home"></i>
+                    <span>All Notes</span>
+                </div>
+                <div class="nav-item" data-filter="favorite">
+                    <i class="fas fa-star"></i>
+                    <span>Favorites</span>
+                </div>
+                <div class="nav-item" data-filter="reminder">
+                    <i class="fas fa-bell"></i>
+                    <span>Reminders</span>
+                </div>
+                <div class="nav-item" data-filter="archived">
+                    <i class="fas fa-archive"></i>
+                    <span>Archived</span>
+                </div>
+            </nav>
+
+            <div class="tags-section">
+                <div class="section-header">
+                    <h3>Tags</h3>
+                    <button class="add-tag-btn" id="addTagBtn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="tags-container" id="tagsContainer"></div>
+            </div>
+
+            <div class="quick-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalNotes">0</span>
+                    <span class="stat-label">Notes</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="reminderCount">0</span>
+                    <span class="stat-label">Reminders</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header class="main-header">
+                <h2 id="currentView">All Notes</h2>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="archiveViewBtn">
+                        <i class="fas fa-archive"></i>
+                        Archive
+                    </button>
+                    <button class="btn btn-primary" id="newNoteBtn">
+                        <i class="fas fa-plus"></i>
+                        New Note
+                    </button>
+                </div>
+            </header>
+
+            <div class="notes-grid" id="notesGrid">
+                <!-- Notes will be dynamically added here -->
+            </div>
+
+            <!-- Note Editor -->
+            <div class="note-editor" id="noteEditor">
+                <div class="editor-header">
+                    <input type="text" class="note-title" id="noteTitle" placeholder="Note Title">
+                    <div class="editor-actions">
+                        <div class="toolbar-group">
+                            <select class="font-select" id="fontSelect">
+                                <option value="inter">Inter</option>
+                                <option value="georgia">Georgia</option>
+                                <option value="courier">Courier New</option>
+                                <option value="arial">Arial</option>
+                            </select>
+                            <input type="color" id="textColor" value="#2d3436" title="Text Color">
+                            <select class="bg-select" id="bgSelect">
+                                <option value="default">Default</option>
+                                <option value="gradient-blue">Blue Gradient</option>
+                                <option value="gradient-purple">Purple Gradient</option>
+                                <option value="gradient-sunset">Sunset Gradient</option>
+                            </select>
+                        </div>
+                        <div class="toolbar-group">
+                            <button class="btn-icon" id="reminderBtn" title="Set Reminder">
+                                <i class="fas fa-bell"></i>
+                            </button>
+                            <button class="btn-icon" id="favoriteBtn" title="Add to favorites">
+                                <i class="far fa-star"></i>
+                            </button>
+                            <button class="btn-icon" id="archiveBtn" title="Archive note">
+                                <i class="fas fa-archive"></i>
+                            </button>
+                            <button class="btn-icon" id="downloadBtn" title="Download as PDF">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="btn-icon" id="deleteNoteBtn" title="Delete note">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        <div class="toolbar-group">
+                            <button class="btn" id="saveNoteBtn">Save</button>
+                            <button class="btn btn-secondary" id="closeEditorBtn">Close</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reminder-section" id="reminderSection">
+                    <input type="datetime-local" id="reminderDateTime">
+                    <button class="btn btn-small" id="setReminderBtn">Set Reminder</button>
+                    <span class="reminder-info" id="reminderInfo"></span>
+                </div>
+
+                <div class="editor-tags">
+                    <div class="tag-input-container">
+                        <input type="text" id="tagInput" placeholder="Type to see tag suggestions...">
+                        <div class="tag-suggestions" id="tagSuggestions"></div>
+                    </div>
+                    <div class="current-tags" id="currentTags"></div>
+                </div>
+
+                <div class="note-content-container">
+                    <textarea class="note-content" id="noteContent" placeholder="Start writing your note here..."></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Tag Modal -->
+    <div class="modal" id="addTagModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Tag</h3>
+                <button class="close-modal" id="closeTagModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="newTagInput" placeholder="Enter tag name">
+                <div class="color-picker">
+                    <span>Choose color:</span>
+                    <div class="color-options">
+                        <div class="color-option active" data-color="#6c5ce7" style="background-color: #6c5ce7;"></div>
+                        <div class="color-option" data-color="#fd79a8" style="background-color: #fd79a8;"></div>
+                        <div class="color-option" data-color="#00b894" style="background-color: #00b894;"></div>
+                        <div class="color-option" data-color="#fdcb6e" style="background-color: #fdcb6e;"></div>
+                        <div class="color-option" data-color="#0984e3" style="background-color: #0984e3;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelTagBtn">Cancel</button>
+                <button class="btn btn-primary" id="saveTagBtn">Save Tag</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reminder Modal -->
+    <div class="modal" id="reminderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Reminder</h3>
+                <button class="close-modal" id="closeReminderModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="reminderMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="dismissReminderBtn">Dismiss</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
